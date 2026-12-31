@@ -1,0 +1,189 @@
+/* The visible button remains keyboard accessible. Only the building and its
+   controls accept pointer events, including any shape outside the old box. */
+.target{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.target path{fill:#ffd68d;stroke:#ffe5ad;fill-opacity:0;stroke-opacity:0;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:all;transition:fill-opacity .2s,stroke-opacity .2s}
+.where.active .target path,.where:focus-visible .target path{fill-opacity:.09;stroke-opacity:.8}
+.where .pin,.where .anchor{pointer-events:auto}
+#trim{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:visible;stroke-linecap:round;fill:none;transform-origin:center;pointer-events:none}
+#passage{z-index:1;pointer-events:none}
+#landing{z-index:2}
+#studio,#workarea,#monitor,#housing,#story,#workroom{position:absolute}
+#studio,#story{inset:0;background:#07121f}
+#studio{overflow:hidden;isolation:isolate;transform-origin:center}
+#studio[inert]{pointer-events:none}
+#workarea{top:50%;left:50%;translate:-50% -50%;width:var(--sw);height:var(--sh)}
+#workroom{width:100%;height:100%;inset:0;pointer-events:none}
+#monitor{left:14.84%;right:14.84%;top:24.9%;bottom:29.37%;background:#07121f;overflow:hidden;container-type:size}
+#housing{inset:0;overflow:hidden}
+#projectsName{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#count{position:absolute;inset-inline-end:10%;bottom:4.8%;letter-spacing:normal;font-size:clamp(.9rem,1.38cqw,1.6rem);color:#d7e3ee;white-space:pre;font-weight:730;line-height:1.4;font-variant-numeric:tabular-nums}
+#shelf{position:absolute;left:0;right:0;top:4%;bottom:16.3%;display:grid;grid-template-columns:8.5% 80% 8.5%;column-gap:1.5%;user-select:none;touch-action:pan-y pinch-zoom}
+#shelf button,#shelf span,#shelf img{touch-action:pan-y pinch-zoom}
+#shelf button{margin:0;gap:0;min-width:0;position:relative;overflow:hidden;min-height:0;outline-offset:-4px}
+#shelf img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;pointer-events:none;display:block}
+#shelf button:focus-visible{outline-color:var(--cream);outline-offset:-4px}
+#shelf :is(#prev,#next) span{position:relative;display:grid;place-items:center;background:#05121edb;width:clamp(42px,4.4cqw,76px);aspect-ratio:1;border:1px solid #fffa;border-radius:50%;font-size:clamp(.96rem,1.44cqw,2rem)}
+#shelf :is(#prev,#next):hover span{color:var(--a)}
+.onward{transform:scaleX(-1)}:dir(rtl) .onward{transform:none}
+.face{display:grid;grid-template-columns:57% 43%;grid-template-rows:100%;background:var(--base);border-radius:clamp(10px,1cqw,19px);text-align:start;font-weight:580;color:var(--cream);cursor:pointer}
+.artwork{border-radius:inherit}
+.cardCopy{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;padding-inline:2.65cqw;height:100%}
+.kind{color:var(--a);font-weight:700;font-size:clamp(.78rem,1.49cqw,1.65rem)}
+.projectTitle{font:600 min(4.85cqw,13cqh)/1.14 var(--title);letter-spacing:-.026em;margin-block:min(1.38cqw,3cqh) min(1.15cqw,2.5cqh);white-space:nowrap}
+[data-slug="agent-platform"] .projectTitle{font-size:min(4.14cqw,12cqh)}
+.claim{font-size:clamp(.92rem,min(1.78cqw,5cqh),2rem);line-height:1.48;color:#d9e6ef;max-width:31ch}
+.projectCTA,#website a{background:var(--a);color:#061521;font-weight:760;border-radius:100px;display:flex;align-items:center;justify-content:center;transition:background .18s}
+.projectCTA{font-size:clamp(.88rem,1.6cqw,1.65rem);width:max(144px,19cqw);margin-top:min(3.85cqw,8.2cqh);min-height:max(44px,min(4.73cqw,12cqh))}
+#shelf:not(.moving) .face:hover .projectCTA,#website a:hover{background:var(--cream)}
+#pips{position:absolute;bottom:1.1%;height:14%;left:50%;translate:-50% 0;display:flex;align-items:center;max-width:60%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#pips button{width:max(44px,7cqw);min-width:28px;height:100%;padding:0 max(4px,.45cqw);outline-offset:-3px}
+#pips button:before{content:'';display:block;border-radius:4px;width:100%;height:3px;background:#fff6}
+#pips button[aria-current=true]:before{background:var(--a);height:6px}
+#pips button:hover:before{background:#fff}
+#feedback{pointer-events:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.face:lang(ar) .cardCopy{line-height:1.55}
+#studio.compact #workarea{inset:0;translate:none;width:auto;height:auto}
+.compact #workroom{height:max(30%,60vw);object-fit:cover;object-position:center top;opacity:.75}
+.compact #monitor{inset:max(76px,calc(var(--top) + 59px)) 0 0;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
+.compact #housing{position:relative;margin:auto;width:min(100%,600px);padding:0 0 max(12px,var(--bot));min-height:100%;--side:clamp(18px,5.45cqw,32px)}
+.compact #projectsName{position:static;clip-path:none;width:auto;height:auto;padding:0 var(--side);font-size:clamp(2rem,8.8cqw,3.15rem);display:flex;align-items:center;min-height:clamp(62px,10.1cqh,104px);line-height:1.4}
+.compact #count{top:clamp(31px,5.05cqh,52px);translate:0 -50%;bottom:auto;inset-inline-end:var(--side);font-size:.9rem}
+.compact #shelf{position:relative;top:auto;bottom:auto;grid-template-columns:6.75% 81% 6.75%;gap:2.75%;height:auto;align-items:start;--photo:clamp(138px,min(56cqw,38cqh),335px)}
+.compact .face{display:flex;flex-direction:column;border-radius:15px;width:100%}
+.compact #shelf .artwork{height:var(--photo);flex:none}
+.compact .cardCopy{width:100%;padding:clamp(14px,2.5cqh,28px) 5%;height:auto;justify-content:flex-start}
+.compact .kind{font-size:clamp(.835rem,3.26cqw,1rem)}
+.compact .projectTitle{font-size:clamp(2rem,8.9cqw,3.3rem);margin:1.2cqh 0 .95cqh}
+.compact [data-slug="agent-platform"] .projectTitle{font-size:clamp(1.9rem,8.3cqw,3.1rem)}
+.compact .claim{font-size:clamp(.96rem,3.74cqw,1.15rem);max-width:none;min-height:3em}
+.compact .projectCTA{margin-top:clamp(14px,3cqh,30px);width:100%;min-height:clamp(46px,7.2cqh,60px);font-size:1rem}
+.compact #shelf :is(#prev,#next){overflow:visible}
+.compact #shelf :is(#prev,#next) span{position:absolute;width:46px;z-index:2;inset-inline-start:var(--side)}
+.compact #shelf #next span{inset-inline-start:auto;inset-inline-end:var(--side)}
+.compact #pips{position:relative;bottom:auto;left:auto;translate:none;height:50px;margin:clamp(14px,3.8cqh,38px) auto 0;width:max-content;max-width:calc(100% - 2 * var(--side) - 104px);justify-content:safe center}
+.compact #pips button{width:clamp(44px,10.5cqw,64px);padding:0 4px}
+.compact #shelf :is(#prev,#next):focus-visible{outline:none}
+.compact #shelf :is(#prev,#next):focus-visible span{outline:3px solid var(--a)}
+/* Align controls to the entire card, including wrapped text. */
+.compact #shelf :is(#prev,#next){height:auto;align-self:stretch;margin:0}
+.compact #shelf :is(#prev,#next) span{top:calc(100% + clamp(14px,3.8cqh,38px) + 2px)}
+@media(max-width:355px){.compact #housing{--side:12px}.compact #pips button{width:44px}}
+#story{overflow:auto;overscroll-behavior:contain;--g:clamp(24px,5vw,100px);background:#07121f;scrollbar-width:thin}
+#storyCover{position:relative;height:clamp(305px,55svh,920px);display:flex;align-items:end}
+#storyImage,#shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 49%}
+#story[data-slug=masar] #storyImage{object-position:center 34%}
+#shade{content:'';background:linear-gradient(#020b1877,transparent 30%,#07121f11 46%,#07121f 100%)}
+#headline{position:relative;padding-inline:var(--g);z-index:2}
+#eyebrow{font-size:clamp(.86rem,1.3vw,1.38rem);font-weight:700;color:var(--a);text-shadow:0 2px 5px #050e1a}
+#storyTitle{font-size:clamp(3.1rem,min(7vw,10.1svh),9rem);margin-top:.26em}
+#storyCopy{padding:clamp(18px,3.1svh,54px) var(--g) var(--bot)}
+#explain{color:#d9e5ef;font-size:clamp(1.13rem,min(1.76vw,2.7svh),2.1rem);line-height:1.52;max-width:75ch}
+#website a{display:inline-flex;margin-top:clamp(23px,4svh,52px);min-height:52px;padding:0 24px;gap:40px;font-size:1.05rem}
+#website a svg{color:#081521}
+/* The controls use reading order and share a baseline. Keep the names
+   visible on a phone, including the longest current project title. */
+#storyNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,4vw,72px);margin-top:clamp(24px,4.5svh,69px);border-top:1px solid #d6e4f333}
+#storyNav button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px .72em;text-align:start;padding:clamp(15px,2.8svh,34px) 0;min-width:0}
+#storyNav span{font:625 clamp(.86rem,1.1vw,1.13rem)/1.45 var(--ui);color:#c2d3e7}
+#storyNav b{font:600 clamp(1.55rem,2.55vw,3.1rem)/1.16 var(--title);overflow-wrap:anywhere}
+#storyNav svg{color:var(--a);grid-row:1/3;grid-column:1;transition:translate .18s ease-out}
+#storyNav #storyNext{grid-template-columns:minmax(0,1fr) auto;text-align:end}
+#storyNav #storyNext svg{grid-column:2}
+#storyNext svg,#storyPrev:dir(rtl) svg{transform:scaleX(-1)}
+#storyNext:dir(rtl) svg{transform:none}
+#storyNav button:is(:hover,:focus-visible){color:var(--a)}
+#storyNav :is(#storyPrev:dir(ltr),#storyNext:dir(rtl)):hover svg{translate:-3px 0}
+#storyNav :is(#storyNext:dir(ltr),#storyPrev:dir(rtl)):hover svg{translate:3px 0}
+@media(max-width:560px){
+ #storyNav button,#storyNav #storyNext{gap:5px;grid-template-columns:auto 1fr;align-content:start}
+ #storyNav #storyNext{grid-template-columns:1fr auto}
+ #storyNav button svg{grid-row:1;width:1em}
+ #storyNav b{grid-column:1/-1;font-size:clamp(1.16rem,5.35vw,1.7rem)}
+ #storyNav button span{font-size:.84rem}
+}
+@media (max-width:760px){
+ #storyCover{height:clamp(275px,46svh,550px)}
+ #storyTitle{font-size:clamp(2.5rem,12vw,4.6rem)}
+ #story[data-slug=agent-platform] #storyTitle{font-size:clamp(2.3rem,10vw,4.2rem)}
+ #explain{font-size:1.075rem}#website a{display:flex;justify-content:space-between}
+
+}
+@media(max-height:530px) and (min-width:500px) and (orientation:landscape){
+ .compact .face{display:grid;grid-template-columns:43% 57%;grid-template-rows:100%}
+ .compact .projectTitle,.compact [data-slug=agent-platform] .projectTitle{font-size:clamp(1.52rem,4.2vw,2rem);margin:.1em 0}
+ .compact .projectCTA{margin-top:6px;min-height:44px}
+}
+
+.travel #studio[inert],.travel #office[inert]{will-change:transform}
+
+@media(max-height:630px){.compact #shelf{--photo:clamp(112px,24cqh,154px)}.compact .cardCopy{padding-block:11px}.compact #projectsName{min-height:53px}.compact #count{top:26px}.compact .claim{font-size:.92rem}}
+
+/* Match the last camera frame at the monitor edge and along the desktop. */
+#farwall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.compact #farwall{display:none}
+#studio:not(.compact) #workroom{clip-path:polygon(0 77.4%,47.77% 77.4%,47.77% 71.6%,14.45% 71.6%,14.45% 24.2%,85.5% 24.2%,85.5% 71.6%,52.23% 71.6%,52.23% 77.4%,100% 77.4%,100% 100%,0 100%)}
+#track{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);position:relative;min-width:0;min-height:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+#track .face{grid-area:1/1;width:100%;height:100%;min-width:0}
+/* The moving photo stays at one crop. Only the copy column needs
+   a preview image on the trailing edge. */
+#shelf .edgeArt{position:absolute;inset:0;background:#07121f63;pointer-events:none}
+#shelf .edgeArt img{position:absolute;inset-block:0;inset-inline-end:0;width:43%}
+#shelf .edgeArt:after{content:"";position:absolute;inset:0;inset-inline-start:57%;background:#07121f63}
+.compact #shelf .edgeArt:after{display:none}
+#monitor{overscroll-behavior-x:contain}
+#shelf.moving .face{will-change:transform}
+#shelf .face[inert]{pointer-events:none}
+#shelf{overflow:clip;overflow-clip-margin:0}
+#studio.compact #shelf{overflow:visible;clip-path:inset(0 0 -130px)}
+.compact #track{grid-template-rows:auto}
+.compact #shelf .edgeArt{background:linear-gradient(to bottom,#07121f36 var(--photo),#07121f var(--photo))}
+.compact #shelf .edgeArt img{display:none}
+.compact #shelf .face .cardCopy{flex:1}
+
+@media(max-height:530px) and (min-width:500px) and (orientation:landscape){
+ .compact #shelf .artwork{height:100%}
+ .compact #shelf .edgeArt{background:#07121f63}
+ .compact #shelf .edgeArt img{width:55%;display:block}
+}
+#shelf :is(#prev,#next){z-index:2}
+#shelf.dragging,#shelf.dragging *{cursor:grabbing}
+.compact #track,.compact #track .face{height:auto}
+@media(max-height:530px) and (min-width:500px) and (orientation:landscape){
+ #studio.compact #monitor{inset-block-start:calc(max(8px,env(safe-area-inset-top)) + 50px);border-radius:18px 18px 0 0}
+ .compact #housing{width:min(100%,820px);--side:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ .compact #shelf{--gap:4px;margin:0;grid-template-columns:6.75% 81% 6.75%;column-gap:2.75%}
+ .compact #projectsName{font-size:1.45rem;min-height:36px;padding-inline:10%}
+ .compact #count{top:18px;inset-inline-end:10%}
+ .compact #shelf .face{height:auto;min-height:clamp(156px,calc(100cqh - 92px - env(safe-area-inset-bottom)),255px)}
+ .compact #shelf .cardCopy{padding:9px clamp(12px,2vw,20px);justify-content:center}
+ .compact #shelf .claim{min-height:0;font-size:.91rem;line-height:1.34}
+ .compact #shelf .kind{font-size:.85rem}
+ .compact #shelf :is(#prev,#next) span{top:calc(100% + var(--gap));width:44px}
+ .compact #pips{height:44px;margin:4px auto 0}
+ .compact #shelf #prev span{inset-inline-start:max(10vw,var(--side))}
+ .compact #shelf #next span{inset-inline-end:max(10vw,var(--side))}
+ #storyCover{height:55svh;min-height:174px}
+ #storyTitle{font-size:2.45rem}
+}
+#storyImage{display:block}
+#story{isolation:isolate}
+#story .journeyArt{pointer-events:none;position:absolute;z-index:0;object-fit:cover}
+@media(min-width:1020px){
+ #story:not([data-slug=bloomshield]) #storyImage{width:min(78%,940px);inset-inline-start:auto;inset-inline-end:0;mask-image:linear-gradient(to right,transparent,#000 29%)}
+ html[dir=rtl] #story:not([data-slug=bloomshield]) #storyImage{mask-image:linear-gradient(to left,transparent,#000 29%)}
+ #story:not([data-slug=bloomshield]) #storyCover{height:min(55svh,570px)}
+}
+#shade{z-index:1;pointer-events:none}
+#shelf .face{touch-action:pan-y pinch-zoom}
+#shelf.dragging :is(#prev,#next) span{opacity:.62}
+#shelf :is(#prev,#next) span{transition:opacity .17s}
+#places:not([data-fitted]){visibility:hidden}
+.leader{width:100%;height:100%;top:0;left:0;translate:none;rotate:none;background:none;box-shadow:none;position:absolute;overflow:visible;stroke:#fcf5e7c9;stroke-width:1;pointer-events:none}
+
+@media(max-height:369px) and (min-width:500px) and (orientation:landscape){
+ .compact #shelf .kind{display:none}
+ .compact #shelf .face{grid-template-columns:40% 60%}
+}
+#storyCover{background:radial-gradient(ellipse at 70% 40%,color-mix(in srgb,var(--a) 20%,#07121f),#07121f 80%)}
+#workarea{background:linear-gradient(#18304b,#152232 36%,#0c1725 62%,#472b22)}
+#shelf .artwork{background:linear-gradient(130deg,var(--base),color-mix(in srgb,var(--a) 18%,var(--base)))}

@@ -1,0 +1,41 @@
+<section id="office" aria-labelledby="bioTitle" hidden>
+ <div id="officeScene">
+   <canvas id="officeStill" role="img"></canvas>
+   <div id="officeArt">
+     <img id="officeBack" alt="">
+     <!-- The stopped camera uses the same edge and bevel, even without WebGL. -->
+     <svg id="deskRim" viewBox="0 0 1585 992" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+       <defs>
+         <linearGradient id="deskTimber" gradientUnits="userSpaceOnUse" x1="477" x2="974">
+           <stop stop-color="#100c0f"/><stop offset=".24" stop-color="#281411"/>
+           <stop offset=".63" stop-color="#4a2614"/><stop offset=".82" stop-color="#361e17"/>
+           <stop offset="1" stop-color="#201310"/>
+         </linearGradient>
+         <linearGradient id="deskLight" gradientUnits="userSpaceOnUse" x1="477" x2="971">
+           <stop stop-color="#824321" stop-opacity=".08"/><stop offset=".28" stop-color="#cc763c" stop-opacity=".36"/>
+           <stop offset=".66" stop-color="#ffb466" stop-opacity=".78"/><stop offset="1" stop-color="#954f24" stop-opacity=".28"/>
+         </linearGradient>
+         <path id="deskArc" d="M477 836C477 906 727 946 1000 996"/>
+       </defs>
+       <path fill="url(#deskTimber)" d="M477 836C477 906 727 946 1000 996V1031C727 981 477 936 477 866Z"/>
+       <use href="#deskArc" stroke="url(#deskLight)" stroke-width="2.2"/>
+       <use href="#deskArc" y="4" stroke="#170905" stroke-width="4" opacity=".4"/>
+       <use href="#deskArc" y="26" stroke="url(#deskLight)" stroke-width="2" opacity=".77"/>
+       <use href="#deskArc" y="31" stroke="#0b0605" stroke-width="6" opacity=".55"/>
+     </svg>
+     <div id="photoFrame"><img id="portrait" alt=""></div>
+   </div>
+ </div>
+ <div id="biography">
+  <article id="bioSheet">
+   <p class="bioLabel" id="bioLabel"></p>
+   <h2 id="bioTitle" tabindex="-1"></h2>
+   <div id="bioBody"></div>
+   <p id="availability"></p>
+   <div id="bioButtons">
+    <button data-go="projects" class="primary"><span data-t="View projects|عرض المشاريع"></span><svg class="onward"><use href="#back"/></svg></button>
+    <button id="moreBio" class="rim"></button>
+   </div>
+  </article>
+ </div>
+</section>

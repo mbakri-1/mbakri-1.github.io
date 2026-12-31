@@ -1,0 +1,22 @@
+/* Standalone document if JavaScript is disabled, blocked or still loading. */
+html:not(.interactive) body{overflow:auto;height:100svh;height:100dvh}
+html:not(.interactive) #scene{visibility:hidden}
+#reader{max-width:58rem;padding:clamp(1.2rem,5vw,4rem);margin:auto;line-height:1.65;overflow-wrap:anywhere}
+#reader h1{font-size:clamp(2.2rem,6vw,4rem);margin-block:.65em .4em}
+#reader h2{font-size:clamp(1.6rem,4vw,2.25rem);margin-block:1.15em .3em}
+#reader h3{font-family:var(--ui);font-size:1.125rem;margin-block:1.1em .3em;letter-spacing:normal}
+#reader p{margin-block:.7em;max-width:66ch}
+#reader a{color:#ffc899;text-decoration:underline;text-underline-offset:.22em;display:inline-grid;align-content:center}
+#reader nav{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}
+#reader nav a[aria-current=page]{color:#fff}
+#reader .project-hero{width:100%;max-height:42svh;object-fit:cover;border-radius:.6rem}
+#reader article{padding-block:.5rem}
+#reader :lang(ar){line-height:1.75}
+#reader .other-language{margin-inline-start:auto}
+#reader .reading-links{margin-top:1.5rem}
+#reader .status{color:#ffcfab}
+@media(max-width:470px){#reader .other-language{margin-inline-start:0}}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+ html:not(.interactive) #reader{animation:show-document .17s .2s both}
+ @keyframes show-document{from{opacity:0}to{opacity:1}}
+}
