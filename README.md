@@ -2,7 +2,9 @@
 
 A responsive personal portfolio with light/dark themes, animated sections, visible profile links, and an editable project system.
 
-Live site: [mbakri-1.github.io](https://mbakri-1.github.io/)
+**[Live site](https://mbakri-1.github.io/)** · [Mindscape update on GitHub](https://github.com/mbakri-1/mbakri-1.github.io/tree/mindscape/projects-staging#readme)
+
+Mindscape is the upcoming English and Arabic version of my portfolio. Explore projects, skills, my background and contact information through an interactive coastal map or Quick View. The linked branch includes local preview instructions.
 
 ## Make it yours
 
