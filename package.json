@@ -7,9 +7,10 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "npm run build && npm run preview",
+    "build": "node mindscape/tools/build.mjs",
+    "preview": "node mindscape/tools/preview.mjs",
+    "test": "cd mindscape && node tests/gesture-test.cjs && node tests/navigation-test.cjs && node tests/pages.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",

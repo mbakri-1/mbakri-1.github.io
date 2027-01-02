@@ -1,0 +1,55 @@
+#office{position:absolute;inset:0;background:#07121f;overflow:auto;overscroll-behavior:contain;isolation:isolate;scrollbar-width:thin;--sceneH:100%}
+#officeScene{position:absolute;inset:0 0 auto;height:var(--sceneH);overflow:hidden;pointer-events:none;z-index:-1}
+#officeArt{position:absolute;direction:ltr}
+#deskRim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none;opacity:.87}
+#office.stacked #deskRim{display:none}
+#officeBack,#photoFrame,#portrait{position:absolute;inset:0;width:100%;height:100%}
+#photoFrame{left:65.03%;top:40.43%;width:14.8%;height:32.5%;overflow:hidden;background:#eee6df;box-shadow:0 0 0 1px #814517}
+#photoFrame:after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 7px #5e321329;background:#7936040d}
+#portrait{object-fit:cover;object-position:center}
+html[dir=rtl] #office:not(.stacked) :is(#officeArt,#portrait){transform:scaleX(-1)}
+#officeScene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04112544,transparent 16%)}
+#biography{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:clamp(98px,12.8svh,176px) 0 clamp(44px,7svh,124px);padding-inline-start:5.1vw}
+#bioSheet{width:32.6vw;max-width:790px;position:relative}
+.bioLabel{font-size:clamp(.81rem,min(1.11vw,1.95svh),1.5rem);font-weight:665;color:#ffab79;display:flex;align-items:center;gap:.84em}
+#bioTitle{font-size:clamp(2.78rem,min(5.35vw,9.18svh),8.2rem);line-height:.98;margin:.49em 0 .51em;text-wrap:balance}
+#bioTitle:lang(ar){font-size:clamp(2.55rem,min(4.4vw,8.4svh),7rem);line-height:1.32;margin:.6em 0}
+#bioBody{font-size:clamp(1rem,min(1.385vw,2.28svh),2rem);color:#dee6ef;line-height:1.56}
+#bioBody p+p{margin-top:.82em}
+#bioBody:lang(ar){font-size:clamp(1.03rem,min(1.48vw,2.56svh),2.2rem);line-height:1.72}
+#availability{display:flex;align-items:center;gap:.65em;margin-top:clamp(20px,4.1svh,70px);font-size:clamp(.93rem,min(1.2vw,2.2svh),1.5rem);font-weight:690}
+#availability:before{content:'';background:#ff9f69;width:.46em;height:.46em;border-radius:50%;flex:none;box-shadow:0 0 12px #ff995d44}
+#bioButtons{display:flex;align-items:center;gap:1.34vw;margin-top:clamp(21px,4.25svh,64px);font-size:clamp(.89rem,min(1.15vw,2.2svh),1.5rem)}
+#bioButtons button{flex:1;min-height:clamp(46px,6.1svh,78px);padding:.55em .68em;white-space:nowrap}
+#bioButtons .primary{flex:1.1}
+#bioButtons .rim{background:#07142487;border-color:#fffa}.stacked #bioButtons .rim{background:transparent}
+#bioButtons .rim:hover{background:var(--cream);color:#081724}
+#office.stacked #officeScene{position:absolute}
+#office.stacked #officeScene:after{background:linear-gradient(#07121f87,transparent 26%,transparent 71%,#07121f 100%)}
+#office.stacked #biography{padding:calc(var(--sceneH) - 1.05rem) 5.8vw max(28px,var(--bot));min-height:0;align-items:center}
+#office.stacked #bioSheet{width:100%;max-width:590px}
+#office.stacked #bioTitle{font-size:clamp(1.7rem,8.24vw,3.25rem);margin:.43em 0 .52em;line-height:1.14}
+#office.stacked #bioTitle:lang(ar){font-size:clamp(2rem,9.6vw,3.4rem)}
+#office.stacked #bioBody{font-size:clamp(1rem,3.87vw,1.18rem);line-height:1.53}
+#office.stacked #bioBody:lang(ar){font-size:clamp(1.05rem,4.35vw,1.3rem);line-height:1.66}
+#office.stacked #bioBody p+p{margin-top:.56em}
+#office.stacked #availability{margin-top:1.3em}
+#office.stacked #bioButtons{margin-top:1.55em;gap:12px}
+#office.stacked #bioButtons button{min-height:49px;padding-inline:.32em}
+#office:not([hidden]).stacked~#inside{pointer-events:none}
+#office:not([hidden]).stacked~#inside button{pointer-events:auto}
+.travel #office{overflow:hidden;pointer-events:none}
+@media(max-width:1030px) and (min-width:810px){#bioButtons{font-size:.82rem}#bioSheet{width:34vw}#biography{padding-inline-start:3.55vw}}
+@media(max-width:365px){#office.stacked #bioButtons{gap:8px;font-size:.83rem}.stacked .bioLabel{font-size:.8rem}}
+@media(max-height:525px) and (min-aspect-ratio: 4/3){
+ #office.stacked #officeScene{height:var(--sceneH)}
+ #office.stacked #biography{padding-top:calc(var(--sceneH) + 10px)}
+}
+/* The same ray-rendered office is visible through the tower and at rest. */
+#officeStill{display:none;width:100%;height:100%}
+#office.rendered #officeScene{height:100%;direction:ltr}
+#office.rendered #officeArt,#office.rendered #officeScene:after,.travel #officeScene{display:none}
+#office.rendered #officeStill{display:block}
+.travel #office{z-index:2;isolation:auto;background:transparent}
+.report .rim+.rim{margin-inline-start:.38em}
+@media(max-width:640px){.report .rim+.rim{margin-inline-start:0;margin-top:.6em}}

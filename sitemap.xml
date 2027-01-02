@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mbakri-1.github.io/</loc>
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://mbakri-1.github.io/</loc></url>
+  <url><loc>https://mbakri-1.github.io/about/</loc></url>
+  <url><loc>https://mbakri-1.github.io/projects/</loc></url>
+  <url><loc>https://mbakri-1.github.io/skills/</loc></url>
+  <url><loc>https://mbakri-1.github.io/contact/</loc></url>
+  <url><loc>https://mbakri-1.github.io/projects/bloomshield/</loc></url>
+  <url><loc>https://mbakri-1.github.io/projects/masar/</loc></url>
+  <url><loc>https://mbakri-1.github.io/projects/machineear/</loc></url>
+  <url><loc>https://mbakri-1.github.io/projects/agent-platform/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/about/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/projects/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/skills/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/contact/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/projects/bloomshield/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/projects/masar/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/projects/machineear/</loc></url>
+  <url><loc>https://mbakri-1.github.io/ar/projects/agent-platform/</loc></url>
 </urlset>
